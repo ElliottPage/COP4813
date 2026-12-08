@@ -82,13 +82,13 @@ const SPECIES = [
         question: {
             text: "What helpful job does the Atlantic blue tang do on the reef?",
             options: [
-                "Grazes algae off rocks, large fish, turtles",
-                "Hunts lionfish",
-                "Builds the coral out of rocks they find"
-            ],
+        "Grazes algae off rocks and even off larger fish and turtles",
+        "Hunts lionfish",
+        "Builds the coral"
+    ],
             answer: "Grazes algae off rocks and even off larger fish and turtles",
             explanation: "Atlantic blue tangs graze algae off rocks and even off larger fish and turtles, which helps keep the reef clean."
-        }
+}
     },
     {
         id: "queen-angelfish",
