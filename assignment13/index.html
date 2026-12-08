@@ -52,7 +52,7 @@
                 <div class="lionfish-intro">
                     <div class="intro-copy">
                         <h2 id="lionfish-heading">
-                            An Invader of Florida's Reefs
+                            An Invader on Florida's Reefs
                         </h2>
 
                         <p>
@@ -117,17 +117,35 @@
             <div class="container">
                 <div class="game-heading-row">
                     <div>
-                        <h1 id="game-heading">Click Lionfish while avoiding native species.</h1>
+                        <h2 id="game-heading">Reef Protector</h2>
                     </div>
 
-                    <button
-                        id="start-button"
-                        class="primary-button"
-                        type="button"
-                        disabled
-                    >
-                        Start Game
-                    </button>
+                    <div class="game-actions">
+                        <span
+                            id="badge"
+                            class="badge"
+                            role="img"
+                            aria-label="Perfect Reef Protector badge, not yet earned"
+                        >
+                            <svg viewBox="0 0 32 32" aria-hidden="true">
+                                <circle class="badge-disc" cx="16" cy="16" r="14"></circle>
+                                <polygon
+                                    class="badge-star"
+                                    points="16,7 18.12,13.09 24.56,13.22 19.42,17.11 21.29,23.28 16,19.6 10.71,23.28 12.58,17.11 7.44,13.22 13.88,13.09"
+                                ></polygon>
+                            </svg>
+                        </span>
+
+                        <button
+                            id="start-button"
+                            class="primary-button"
+                            type="button"
+                            disabled
+                        >
+                            Start Game
+                        </button>
+                        
+                    </div>
                 </div>
 
                 <p
@@ -140,19 +158,89 @@
                 </p>
 
                 <noscript>
-                    <p>
-                        Enable JavaScript to play Lionfish Reef Rescue.
-                    </p>
+                    <p>Enable JavaScript to play Reef Protector.</p>
                 </noscript>
+
+                <section
+                    id="learn-panel"
+                    class="species-card"
+                    aria-labelledby="species-name"
+                    hidden
+                >
+                    <p id="species-progress" class="species-progress"></p>
+
+                    <div id="species-card-body" class="species-card-body">
+                        <div id="species-images" class="species-images"></div>
+
+                        <div>
+                            <h3 id="species-name"></h3>
+                            <p id="species-status" class="status-badge"></p>
+                            <ul id="species-facts" class="species-facts"></ul>
+                        </div>
+                    </div>
+
+                    <p id="find-instruction" class="find-instruction"></p>
+
+                    <button
+                        id="next-button"
+                        class="primary-button"
+                        type="button"
+                    >
+                        Next Species
+                    </button>
+                </section>
 
                 <div
                     id="ocean"
                     class="ocean"
                     role="group"
-                    aria-label="Reef rescue game area"
+                    aria-label="Reef game area"
+                    hidden
                 >
+                    <div class="ocean-hud hud-left">
+                        <span id="streak">Streak: 0</span>
+                    </div>
+
+                    <div class="ocean-hud hud-right">
+                        <span>Reef Health</span>
+                        <span id="hearts" role="img" aria-label="3 hearts remaining"></span>
+                    </div>
+
                     <div id="fish-grid" class="fish-grid"></div>
+
+                    <div id="bubbles" class="bubbles" aria-hidden="true"></div>
                 </div>
+
+                <section
+                    id="quiz-panel"
+                    class="quiz-panel"
+                    aria-labelledby="quiz-question"
+                    hidden
+                >
+                    <p id="quiz-progress" class="species-progress"></p>
+
+                    <img
+                        id="quiz-image"
+                        class="quiz-image"
+                        src=""
+                        alt=""
+                    >
+
+                    <h3 id="quiz-question" tabindex="-1"></h3>
+
+                    <div id="quiz-options" class="quiz-options"></div>
+
+                    <p id="quiz-feedback" role="status" aria-live="polite"></p>
+
+                    <button
+                        id="quiz-next"
+                        class="primary-button"
+                        type="button"
+                        hidden
+                    >
+                        Next Question
+                    </button>
+                </section>
 
                 <section
                     id="results"
@@ -165,6 +253,8 @@
 
                     <p id="final-score" class="final-score"></p>
                     <p id="result-summary"></p>
+
+                    <ul id="missed-list" class="missed-list"></ul>
                 </section>
             </div>
         </section>
@@ -224,7 +314,7 @@
                     </li>
 
                     <li>
-                        Atlantic blue tang:
+                        Atlantic blue tang game image:
                         <a
                             href="https://cdn.saltwaterfish.com/swf_product_images/saltwater/acanthurus-coeruleus-719.avif"
                             target="_blank"
@@ -257,7 +347,40 @@
                     </li>
 
                     <li>
-                        Ocean background:
+                        Stoplight parrotfish:
+                        <a
+                            href="https://en.wikipedia.org/wiki/Stoplight_parrotfish"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Stoplight parrotfish image on Wikipedia
+                        </a>
+                    </li>
+
+                    <li>
+                        Sponge:
+                        <a
+                            href="https://images.squarespace-cdn.com/content/v1/60351abfee03442412c6c2d4/1795551717825-ON11UHFXY3NH8DHUKJB1/unsplash-image-knp9_FWMrMU.jpg?format=1500w"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Sea sponge image (Unsplash photo hosted on Squarespace)
+                        </a>
+                    </li>
+
+                    <li>
+                        Shipwreck:
+                        <a
+                            href="https://www.arabnews.jp/en/features/submerged-treasures-tell-story-of-umluj-shipwreck-and-red-sea-trade-174357"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Arab News Japan, Umluj shipwreck feature
+                        </a>
+                    </li>
+
+                    <li>
+                        Ocean background photograph:
                         <a
                             href="https://www.independent.com/wp-content/uploads/2024/01/AdobeStock_444355340.jpeg?w=4148"
                             target="_blank"

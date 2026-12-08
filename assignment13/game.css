@@ -1,4 +1,8 @@
-/* Assignment 13: Lionfish Reef Rescue */
+/* Assignment 13: Reef Protector */
+
+.reef-page [hidden] {
+    display: none !important;
+}
 
 .reef-page .lionfish-intro {
     display: grid;
@@ -59,7 +63,11 @@
     margin: 0;
 }
 
-.reef-page #start-button {
+.reef-page .game-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
     flex-shrink: 0;
 }
 
@@ -76,9 +84,126 @@
     display: none;
 }
 
+/* Badge */
+
+.reef-page .badge {
+    display: inline-flex;
+    width: 2.25rem;
+    height: 2.25rem;
+}
+
+.reef-page .badge svg {
+    width: 100%;
+    height: 100%;
+}
+
+.reef-page .badge .badge-disc {
+    fill: #f5b301;
+    stroke: #b07d00;
+    stroke-width: 1.5;
+}
+
+.reef-page .badge .badge-star {
+    fill: #fff7d6;
+}
+
+.reef-page .badge:not(.earned) {
+    filter: grayscale(1);
+    opacity: 0.45;
+}
+
+.reef-page .reset-badge {
+    font-size: 0.75rem;
+}
+
+/* Species cards */
+
+.reef-page .species-card,
+.reef-page .quiz-panel {
+    margin-bottom: 1.5rem;
+    padding: 1.5rem;
+    background: white;
+    color: #12344a;
+    border: 2px solid #12344a;
+    border-radius: 12px;
+}
+
+.reef-page .species-progress {
+    margin: 0 0 1rem;
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: #475569;
+}
+
+.reef-page .species-card-body {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.reef-page .species-card-body.multi {
+    grid-template-columns: 1.3fr 1fr;
+}
+
+.reef-page .species-images {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.reef-page .species-images img {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 150px;
+    object-fit: contain;
+}
+
+.reef-page .species-card h3 {
+    margin-top: 0;
+}
+
+.reef-page .status-badge {
+    display: inline-block;
+    margin: 0 0 0.75rem;
+    padding: 0.25rem 0.75rem;
+    font-weight: bold;
+    border-radius: 999px;
+}
+
+.reef-page .status-badge.native {
+    background: #dff5e3;
+    color: #14532d;
+}
+
+.reef-page .status-badge.invasive {
+    background: #fde2e2;
+    color: #7f1d1d;
+}
+
+.reef-page .species-facts {
+    margin: 0;
+    padding-left: 1.25rem;
+}
+
+.reef-page .find-instruction {
+    margin: 1rem 0;
+    font-weight: bold;
+}
+
+.reef-page .find-instruction:empty {
+    display: none;
+}
+
+/* Ocean and zones */
+
 .reef-page .ocean {
+    --sponge-scale: 2;
+    --shipwreck-scale: 3;
+
     position: relative;
-    height: 540px;
+    height: 600px;
     overflow: hidden;
 
     background-color: #07517b;
@@ -98,24 +223,48 @@
 
 .reef-page .fish-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     grid-template-rows: repeat(3, minmax(0, 1fr));
     gap: 0.5rem;
 
     height: 100%;
-    padding: 1rem;
+    padding: 3.25rem 1rem 1rem;
     box-sizing: border-box;
 }
 
-.reef-page .fish-slot {
+.reef-page .zone {
     position: relative;
     min-width: 0;
     min-height: 0;
 }
 
+.reef-page .zone-icon {
+    position: absolute;
+    bottom: -0.75rem;
+    z-index: 0;
+
+    width: auto;
+    max-width: none;
+    object-fit: contain;
+
+    filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.35));
+    pointer-events: none;
+}
+
+.reef-page .icon-sponge {
+    right: -0.5rem;
+    height: calc(75% * var(--sponge-scale));
+}
+
+.reef-page .icon-shipwreck {
+    left: -0.5rem;
+    height: calc(75% * var(--shipwreck-scale));
+}
+
 .reef-page .fish-target {
     position: absolute;
     inset: 0;
+    z-index: 1;
 
     display: flex;
     align-items: center;
@@ -133,8 +282,6 @@
     cursor: pointer;
     touch-action: manipulation;
 }
-
-
 
 .reef-page .fish-target:focus-visible {
     outline: 3px solid #ffdf6b;
@@ -158,21 +305,149 @@
     -webkit-user-drag: none;
 }
 
-.reef-page .catch-effect {
-    position: absolute;
-    inset: 0;
+.reef-page .stage-banner {
+    position: relative;
+    z-index: 2;
 
     display: grid;
     place-items: center;
 
     color: white;
-    font-size: 1.8rem;
+    font-size: clamp(0.95rem, 2.5vw, 1.5rem);
     font-weight: bold;
+    text-align: center;
     text-shadow: 0 2px 5px #002b40;
 
     pointer-events: none;
-    animation: catch-fade 450ms ease-out forwards;
 }
+
+.reef-page .ocean-hud {
+    position: absolute;
+    top: 0.75rem;
+    z-index: 5;
+
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.8rem;
+
+    color: white;
+    font-weight: bold;
+    background: rgba(0, 35, 60, 0.7);
+    border-radius: 999px;
+}
+
+.reef-page .hud-left {
+    left: 0.75rem;
+}
+
+.reef-page .hud-right {
+    right: 0.75rem;
+}
+
+.reef-page .heart.full {
+    color: #ff4d6d;
+}
+
+.reef-page .heart.empty {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+/* Bubbles */
+
+.reef-page .bubbles {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.reef-page .bubble {
+    position: absolute;
+    bottom: -40px;
+
+    background: rgba(255, 255, 255, 0.25);
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    border-radius: 50%;
+
+    opacity: 0;
+    animation: bubble-rise 2.4s ease-in forwards;
+}
+
+@keyframes bubble-rise {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0);
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(var(--drift, 0), -680px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reef-page .bubbles {
+        display: none;
+    }
+}
+
+/* Quiz */
+
+.reef-page .quiz-panel {
+    text-align: center;
+}
+
+.reef-page .quiz-image {
+    display: block;
+    width: 100%;
+    max-width: 220px;
+    height: 130px;
+    margin: 0 auto 1rem;
+    object-fit: contain;
+}
+
+.reef-page .quiz-options {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 520px;
+    margin: 1rem auto;
+}
+
+.reef-page .quiz-option {
+    padding: 0.75rem 1rem;
+    font: inherit;
+    color: #12344a;
+    background: #eef6fb;
+    border: 2px solid #12344a;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.reef-page .quiz-option:hover:not(:disabled) {
+    background: #d8ecf7;
+}
+
+.reef-page .quiz-option:disabled {
+    cursor: default;
+}
+
+.reef-page .quiz-option.correct {
+    background: #dff5e3;
+    border-color: #14532d;
+}
+
+.reef-page .quiz-option.incorrect {
+    background: #fde2e2;
+    border-color: #7f1d1d;
+}
+
+/* Results */
 
 .reef-page .results-panel {
     margin-top: 1.5rem;
@@ -192,20 +467,31 @@
 
 .reef-page .final-score {
     margin: 0.5rem 0;
-    font-size: 2.5rem;
+    font-size: 2rem;
     font-weight: bold;
 }
 
-@keyframes catch-fade {
-    from {
-        opacity: 1;
-        transform: translateY(0);
-    }
+.reef-page .missed-list {
+    max-width: 600px;
+    margin: 1rem auto 0;
+    padding-left: 1.25rem;
+    text-align: left;
+}
 
-    to {
-        opacity: 0;
-        transform: translateY(-25px);
-    }
+/* Credits */
+
+.reef-page .credits-list {
+    padding-left: 1.25rem;
+    font-size: 0.9rem;
+}
+
+.reef-page .credits-list li {
+    margin-bottom: 0.5rem;
+}
+
+.reef-page .credits-note {
+    color: #475569;
+    font-size: 0.85rem;
 }
 
 @media (max-width: 700px) {
@@ -214,25 +500,21 @@
         gap: 1.25rem;
     }
 
+    .reef-page .species-card-body,
+    .reef-page .species-card-body.multi {
+        grid-template-columns: 1fr;
+    }
+
     .reef-page .ocean {
-        height: 500px;
+        height: 560px;
     }
 
     .reef-page .fish-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        grid-template-rows: repeat(4, minmax(0, 1fr));
-
         gap: 0.25rem;
-        padding: 0.5rem;
+        padding: 3rem 0.5rem 0.5rem;
     }
 
     .reef-page .fish-target {
         padding: 0.15rem;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .reef-page .catch-effect {
-        animation: none;
     }
 }
